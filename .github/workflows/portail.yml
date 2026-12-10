@@ -1,6 +1,37 @@
+rrige.yml
+
 
     
   
+name: Actualiser le portail de la classe
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  generation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Generer le catalogue
+        run: |
+          mkdir _site
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/.github _site/github
           python3 - <<'PY'
           from pathlib import Path
           from html import escape
@@ -18,7 +49,7 @@
               (r'^(echecs|échecs)', 'Échecs'),
           ]
           def natural(name):
-              return [int(s) if s.isdigit() else s.casefold()
+              return [(1, int(s)) if s.isdigit() else (0, s.casefold())
                       for s in re.split(r'(\d+)', name)]
 
           cards = []
@@ -47,7 +78,12 @@
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+  publication:
+    needs: generation
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - uses: actions/deploy-pages@v4
         id: deployment
-
-
