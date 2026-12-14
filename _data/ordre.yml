@@ -4,6 +4,9 @@
 - fichier: "Multiplication posées à deux chiffres.html"
   visible: true
 
+- fichier: "CM1 Fractions décimales.html"
+  visible: true
+  
 - fichier: "dictee_12_machu_picchu.html"
   visible: false
 
