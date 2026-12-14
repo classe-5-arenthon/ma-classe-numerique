@@ -1,6 +1,9 @@
 - fichier: "Conjugzilla à la maison v2.html"
   visible: true
 
+- fichier: "Multiplication à deux chiffres.html"
+  visible: true
+
 - fichier: "dictee_12_machu_picchu.html"
   visible: false
 
