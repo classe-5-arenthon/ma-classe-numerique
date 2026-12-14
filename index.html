@@ -15,7 +15,21 @@ layout: null
 <body>
 <header><p>CE2 – CM1</p><h1>Ma classe numérique</h1><p>Mon espace d’entraînement à la maison</p></header>
 <main><h2>Je choisis mon activité</h2>
-{% assign activities = site.static_files | sort_natural: "name" %}
+{% assign all_files = site.static_files | sort_natural: "name" %}
+{% assign activities = "" | split: "," %}
+{% assign priority = site.data.ordre | default: empty | uniq %}
+{% for name in priority %}
+  {% for file in all_files %}
+    {% if file.name == name %}
+      {% assign activities = activities | push: file %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% for file in all_files %}
+  {% unless priority contains file.name %}
+    {% assign activities = activities | push: file %}
+  {% endunless %}
+{% endfor %}
 {% assign count = 0 %}
 {% for file in activities %}
   {% assign extension = file.extname | downcase %}
