@@ -16,17 +16,27 @@ layout: null
 <header><p>CE2 – CM1</p><h1>Ma classe numérique</h1><p>Mon espace d’entraînement à la maison</p></header>
 <main><h2>Je choisis mon activité</h2>
 {% assign all_files = site.static_files | sort_natural: "name" %}
-{% assign activities = "" | split: "," %}
-{% assign priority = site.data.ordre | default: empty | uniq %}
-{% for name in priority %}
-  {% for file in all_files %}
-    {% if file.name == name %}
-      {% assign activities = activities | push: file %}
-    {% endif %}
-  {% endfor %}
+{% assign activities = '' | split: ',' %}
+{% assign configured = '' | split: ',' %}
+{% for entry in site.data.ordre %}
+  {% assign filename = entry.fichier %}
+  {% unless configured contains filename %}
+    {% assign configured = configured | push: filename %}
+    {% unless entry.visible == false %}
+      {% for file in all_files %}
+        {% if file.name == filename %}
+          {% assign root_path = file.name | prepend: '/' %}
+          {% if file.path == root_path %}
+            {% assign activities = activities | push: file %}
+            {% break %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endunless %}
+  {% endunless %}
 {% endfor %}
 {% for file in all_files %}
-  {% unless priority contains file.name %}
+  {% unless configured contains file.name %}
     {% assign activities = activities | push: file %}
   {% endunless %}
 {% endfor %}
@@ -70,7 +80,6 @@ layout: null
   {% endif %}
 {% endfor %}
 {% if count == 0 %}<p>Aucune activité disponible pour le moment.</p>{% endif %}
-  <!-- Actualisation du portail -->
 <aside class="note"><strong>Pour les familles</strong><br>Ces activités sont facultatives et complètent le travail écrit sans le remplacer. Pour les dictées, privilégiez l’ordinateur ou une réponse sur papier si les suggestions du clavier du téléphone sont activées.</aside></main>
 <footer>Ma classe numérique · CE2 – CM1</footer>
 </body></html>
