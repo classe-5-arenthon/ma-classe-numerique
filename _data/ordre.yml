@@ -1,8 +1,8 @@
-- fichier: "dictee_12_machu_picchu.html"
-  visible: true
-
 - fichier: "Conjugzilla à la maison v2.html"
   visible: true
 
+- fichier: "dictee_12_machu_picchu.html"
+  visible: false
+
 - fichier: "dictee_11.html"
-  visible: true
+  visible: false
