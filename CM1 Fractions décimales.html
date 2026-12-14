@@ -1,0 +1,159 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Les fractions décimales · CM1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#173b39;font:17px/1.5 system-ui,sans-serif}main{max-width:930px;margin:auto;padding:28px 16px}header,.row,nav,.boards{display:flex;align-items:center;justify-content:space-between;gap:12px}small{font-weight:800;letter-spacing:2px;color:#226c5e}h1{font-size:clamp(28px,5vw,44px);line-height:1.13;margin:7px 0 24px;letter-spacing:-1.5px}button,summary{font:inherit;font-weight:700;color:inherit;cursor:pointer}button{background:white;border:2px solid #dae4de;border-radius:14px;padding:12px 17px}button:hover,button:focus-visible{border-color:#168574;background:#effbf7}nav button{flex:1;padding:13px 3px}button.active,.go{background:#126859;color:white;border-color:#126859}.go:hover,.go:focus-visible{background:#09483d}article,details{background:white;border:1px solid #e0e5db;border-radius:22px;padding:clamp(14px,4vw,32px);margin:18px 0;box-shadow:0 4px #e6e9df}details{padding:16px 23px;background:#fff2cb}summary{color:#734913}.track{display:flex;gap:6px;margin:12px 0 25px}.track i{height:7px;flex:1;background:#e7eee9;border-radius:9px}.track .done{background:#229b83}.track .now{background:#ffc054}h2{text-align:center;font-size:clamp(20px,3vw,26px);margin:12px 0}.f{display:inline-grid;vertical-align:middle;line-height:1.2;text-align:center;margin:0 .14em;font-weight:700}.f span{border-top:2px solid}.stage{text-align:center;background:#f3f8f6;padding:20px 8px;border-radius:18px;margin:18px 0}.math{font-size:clamp(23px,4vw,34px);font-weight:700}.boards{justify-content:center;flex-wrap:wrap;margin:15px auto}.grid{width:min(190px,65vw);aspect-ratio:1;display:grid;grid-template-columns:repeat(10,1fr);gap:1px;background:#779c95;padding:1px}.grid button{padding:0;border:0;border-radius:0}.grid button:hover,.grid button:focus-visible{outline:2px solid #163f41;z-index:1}.grid .on{background:#55bc91}.fine .on{background:#60acf4}.answers{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px 0}.answers button{font-size:22px;min-width:76px}.answers .chosen{background:#d7eee9;border-color:#157464}.answers .right{background:#c9f4dc;border-color:#157464}.answers .wrong{background:#ffe5d9;border-color:#c25b34}#msg:not(:empty){padding:15px;background:#fff2cb;border-radius:14px;margin-bottom:16px}#msg.ok{background:#d9f5e6}#msg .f{margin:5px}#score{background:#fff0c1;border-radius:30px;padding:5px 13px;font-weight:bold}.foot{justify-content:center}.light{font-size:15px;color:#496862}button:disabled{cursor:default}svg{flex:none}@media(max-width:600px){nav{gap:4px}nav button{font-size:14px}.grid{width:128px}.boards{gap:6px}svg{width:65px}.row{font-size:15px}main{padding:14px 8px}.stage{padding:14px 2px}}
+
+.tools{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:18px auto 8px}
+.tools button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;font-size:15px;min-height:44px}
+.tools button::before{content:"";width:20px;height:20px;border:1px solid currentColor;border-radius:3px;background:var(--mark),repeating-linear-gradient(90deg,transparent 0 6px,currentColor 6px 7px),repeating-linear-gradient(transparent 0 6px,currentColor 6px 7px)}
+.tools [data-tool=cell]{--mark:linear-gradient(currentColor,currentColor) left top/6px 6px no-repeat}
+.tools [data-tool=column]{--mark:linear-gradient(90deg,currentColor 6px,transparent 6px)}
+.tools [data-tool=row]{--mark:linear-gradient(currentColor 6px,transparent 6px)}
+.tools [data-tool=all]{--mark:linear-gradient(currentColor,currentColor)}
+button{touch-action:manipulation}
+.grid,.grid button{touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.grid button{cursor:inherit;-webkit-tap-highlight-color:transparent}
+.grid button:disabled{opacity:1;cursor:default}
+.boards .grid:only-child{width:min(235px,71vw)}
+@media(max-width:600px){.tools button{padding:7px 9px;font-size:14px}.tools:has([data-tool=row]){display:grid;grid-template-columns:repeat(2,minmax(0,132px))}.grid{width:min(40vw,175px)}}
+</style>
+<main><header><div><small>MATHS &nbsp; / &nbsp; CM1</small><h1>Les fractions décimales</h1></div>
+<svg width="105" viewBox="0 0 110 95" aria-hidden="true"><g transform="rotate(10 55 45)" stroke="#173b39" stroke-width="3"><path fill="#ffce55" d="M50 5A41 41 0 1 0 91 46H50Z"/><path fill="#65c6ae" d="M60 1V36H95Q92 6 60 1Z"/><path stroke-linecap="round" fill="none" d="M30 46v5m12-5v5m-13 9q8 9 16 0M69 81l9 8m-46-8-7 8"/></g></svg></header>
+<nav id="tabs"></nav><details><summary>Je révise la leçon</summary><div id="lesson"></div></details>
+<article><div class="row"><b id="num"></b><span id="score"></span></div><div class="track" id="track"></div><section id="task"></section><div id="msg" role="status"></div><div class="row foot" id="actions"></div></article></main>
+<script>
+const $=id=>document.getElementById(id), F=(n,d=100)=>'<span class="f">'+n+'<span>'+d+'</span></span>',D=n=>F(n,10),names=['Colorier','Décomposer','Comparer'],parts=n=>[Math.floor(n/100)||'',Math.floor(n/10)%10?D(Math.floor(n/10)%10):'',n%10?F(n%10):''].filter(Boolean).join(' + ')||'0';
+const lessons=[
+'Une unité est un carré entier. Partage-le en 10 colonnes égales. Chaque colonne vaut un dixième. Si tu partages chaque colonne en 10 petites cases égales, chaque case vaut un centième.<p>'+D(10)+' = '+F(100)+' = 1 &nbsp; et &nbsp; '+D(1)+' = '+F(10)+'</p>Pour colorier '+F(135)+', remplis un carré, puis 3 colonnes et 5 cases.',
+'Regroupe les centièmes par paquets de 100 pour former des unités et par paquets de 10 pour former des dixièmes.<p>'+F(246)+' = 2 + '+F(46)+' = '+parts(246)+' = '+D(24)+' + '+F(6)+'</p>Attention, 2 unités et 6 centièmes font 206 centièmes. Avec 6 dixièmes, on obtient 260 centièmes.',
+'Compare d’abord les unités entières. '+D(60)+' vaut 6, tandis que '+F(589)+' vaut 5 + '+F(89)+'. Le premier nombre est donc plus grand.<p>Tu peux aussi tout écrire en centièmes. Multiplie par 10 le haut et le bas de la fraction en dixièmes. '+D(60)+' = '+F(600)+' &gt; '+F(589)+'.</p>À dénominateur égal, compare les nombres du haut. Le signe &lt; signifie « plus petit que », &gt; signifie « plus grand que » et = signifie « égal à ».']
+let mode=0,states=names.map(()=>({i:0,points:0,round:0})),s,choice,correct,why,locked,d,goal;
+function show(m){
+mode=m;s=states[m];choice=null;locked=false;
+$('tabs').innerHTML=names.map((x,j)=>'<button class="'+(j===m?'active':'')+'" onclick="show('+j+')">'+(j+1)+' · '+x+'</button>').join('');
+$('lesson').innerHTML='<p>'+lessons[m]+'</p>';
+let i=s.i,r=s.round;
+$('num').textContent=i===6?'Bilan':'Exercice '+(i+1)+' sur 6';score();
+$('track').innerHTML=Array.from({length:6},(_,j)=>'<i class="'+(j<i?'done':j===i?'now':'')+'"></i>').join('');
+$('msg').innerHTML='';$('msg').className='';
+$('actions').innerHTML='<button class="go" onclick="check()">Vérifier</button>';
+if(i===6){$('task').innerHTML='<h2>'+s.points+' bonnes réponses sur 6 au premier essai</h2>';$('actions').innerHTML='<button onclick="s.round++;s.attempt=-1;s.i=s.points=0;show(mode)">Nouvelle série</button><button class="go" onclick="show((mode+1)%3)">'+names[(mode+1)%3]+' →</button>';return}
+if(!m){
+d=[10,100,100,10,100,100][i];goal=r?1+([7,7,85,14,305,479][i]+r*7)%[9,35,99,29,395,495][i]:[7,7,85,14,305,479][i];
+let u=d===10?'colonne':'case';
+$('task').innerHTML='<h2>Colorie la quantité demandée</h2><div class="stage"><div class="math">'+(i===5?parts(goal):F(goal,d))+'</div><div class="tools" id="tools" role="group" aria-label="Outil de coloriage"></div><div class="light">Choisis un outil, puis clique ou glisse sur la grille.<br>Repasse sur une partie coloriée pour l’effacer.</div><div class="boards" id="boards"></div><div class="light">1 carré = 1 unité · 1 '+u+' = '+F(1,d)+'</div></div>';
+setupBoards(u);
+$('actions').insertAdjacentHTML('afterbegin','<button onclick="show(0)">Tout effacer</button>');
+let full=Math.floor(goal/d),left=goal%d;
+why='Chaque '+u+' vaut '+F(1,d)+'. '+(full?'Colorie '+full+' carré'+(full>1?'s':'')+' en entier'+(left?', puis ':'.'):'Colorie ')+(left?left+' '+u+(left>1?'s':'')+(full?' dans le carré suivant':'')+'.':'');return}
+let title,prompt,opts;
+if(m===1){
+let n=[26,206,260,246,308,475][i]+r*100;
+title='Trouve l’écriture équivalente';
+prompt=[F(n),(2+r)+' unités et 6 centièmes',D(n/10),parts(n),F(n),D(Math.floor(n/10))+' + '+F(5)][i];
+let format=[parts,F,F,F,parts,F][i];
+correct=format(n);opts=[correct,format(n+54),format(n+9)];if(i===1)opts[2]=F(n-180);if(i===2)opts[1]=F(n-54);
+opts.push(...opts.splice(0,(i+1+r)%3));
+why='En centièmes, additionne les groupes de 100, de 10 et les cases restantes. '+[Math.floor(n/100)*100,Math.floor(n/10)%10*10,n%10].filter(Boolean).join(' + ')+' = '+n+', soit '+F(n)+'.'
+}else{
+let a=[7,4,26,60,8,35][i]+r*10,b=[75,40,206,589,81,350][i]+r*100;
+title='Choisis le bon signe';prompt=D(a)+' &nbsp; ? &nbsp; '+F(b);opts=['&lt;','=','&gt;'];correct=opts[Math.sign(a*10-b)+1];
+why=D(a)+' = '+F(a*10)+'. Compare les centièmes. '+a*10+' '+correct+' '+b+'.'}
+$('task').innerHTML='<h2>'+title+'</h2><div class="stage math">'+prompt+'</div><div class="answers">'+opts.map((x,j)=>'<button>'+x+'</button>').join('')+'</div>';
+document.querySelectorAll('.answers button').forEach((btn,j)=>btn.onclick=()=>{if(locked)return;choice=opts[j];document.querySelectorAll('.answers button').forEach(v=>v.className=v===btn?'chosen':'');$('msg').innerHTML=''})
+}
+function setupBoards(unit){
+  const boards=$('boards'), tools=$('tools');
+  const labels=d===10?{column:'Colonne',all:'Carré entier'}:
+    {cell:'Case',column:'Colonne',row:'Ligne',all:'Carré entier'};
+  let tool=Object.keys(labels)[0], stroke=null;
+  for(const [key,label] of Object.entries(labels)){
+    const btn=document.createElement('button');
+    btn.dataset.tool=key;
+    btn.textContent=label;
+    btn.onclick=()=>{
+      if(locked)return;
+      tool=key;
+      for(const item of tools.children){
+        item.classList.toggle('active',item===btn);
+        item.setAttribute('aria-pressed',item===btn);
+      }
+    };
+    tools.append(btn);
+    if(key===tool)btn.click();
+  }
+  for(let k=0;k<Math.ceil(goal/d);k++){
+    const grid=document.createElement('div');
+    grid.className='grid '+(d===100?'fine':'');
+    boards.append(grid);
+    for(let j=0;j<d;j++){
+      const cell=document.createElement('button');
+      cell.ariaLabel='Carré '+(k+1)+', '+unit+' '+(j+1);
+      cell.dataset.index=j;
+      cell.setAttribute('aria-pressed','false');
+      grid.append(cell);
+    }
+  }
+  function paint(cell,fill){
+    const cells=cell.parentElement.children, n=Number(cell.dataset.index);
+    let group=[cell];
+    if(tool==='all')group=Array.from(cells);
+    if(tool==='row')group=Array.from(cells).slice(n-n%10,n-n%10+10);
+    if(tool==='column'&&d===100)group=Array.from(cells).filter((_,j)=>j%10===n%10);
+    if(fill===undefined)fill=!group.every(b=>b.classList.contains('on'));
+    for(const b of group){
+      b.classList.toggle('on',fill);
+      b.setAttribute('aria-pressed',fill);
+    }
+    return fill;
+  }
+  function hit(x,y){
+    const grid=document.elementFromPoint(x,y)?.closest('.grid');
+    if(!grid||!boards.contains(grid))return;
+    const rect=grid.getBoundingClientRect();
+    const col=Math.min(9,Math.floor(10*(x-rect.left)/rect.width));
+    const row=d===10?0:Math.min(9,Math.floor(10*(y-rect.top)/rect.height));
+    return grid.children[row*10+col];
+  }
+  boards.onpointerdown=e=>{
+    if(locked||stroke||e.button!==0||!e.isPrimary)return;
+    const cell=e.target.closest('.grid button')||hit(e.clientX,e.clientY);
+    if(!cell)return;
+    e.preventDefault();
+    boards.setPointerCapture(e.pointerId);
+    stroke={id:e.pointerId,x:e.clientX,y:e.clientY,last:cell,fill:paint(cell)};
+  };
+  boards.onpointermove=e=>{
+    if(locked||stroke?.id!==e.pointerId)return;
+    const dx=e.clientX-stroke.x,dy=e.clientY-stroke.y;
+    // Échantillonner le trajet pour ne pas sauter de cases lors d’un geste rapide.
+    const steps=Math.ceil(Math.hypot(dx,dy)/5);
+    for(let j=1;j<=steps;j++){
+      const cell=hit(stroke.x+dx*j/steps,stroke.y+dy*j/steps);
+      if(cell&&cell!==stroke.last){
+        paint(cell,stroke.fill);
+        stroke.last=cell;
+      }
+    }
+    stroke.x=e.clientX;stroke.y=e.clientY;
+  };
+  boards.onpointerup=boards.onpointercancel=boards.onlostpointercapture=e=>{
+    if(stroke?.id===e.pointerId)stroke=null;
+  };
+  boards.onclick=e=>{
+    if(!locked&&e.detail===0&&e.target.matches('.grid button'))paint(e.target);
+  };
+}
+function score(){$('score').textContent='★ '+s.points+' / 6'}
+function check(){
+if(mode&&choice===null){$('msg').textContent='Choisis une réponse avant de vérifier.';return}
+let ok=mode?choice===correct:document.querySelectorAll('.grid .on').length===goal;
+if(s.attempt!==s.i&&ok)s.points++;s.attempt=s.i;
+score();locked=true;
+document.querySelectorAll('.tools button,.grid button').forEach(b=>b.disabled=true);
+$('msg').className=ok?'ok':'';
+$('msg').innerHTML='<b>'+(ok?'Bravo ! ':'À revoir. ')+'</b>'+why;
+document.querySelectorAll('.answers button').forEach(b=>{if(b.innerHTML===correct)b.className='right';else if(b.className==='chosen')b.className='wrong'});
+$('actions').innerHTML=(!ok?'<button onclick="show(mode)">Réessayer</button>':'')+'<button class="go" onclick="s.i++;show(mode)">'+(s.i===5?'Voir le bilan':'Suite →')+'</button>'
+}
+show(0)
+</script></html>
